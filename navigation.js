@@ -45,6 +45,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // 2. Perbarui status tombol aktif pada menu navigasi (Desktop & Mobile)
     navLinks.forEach(link => {
+      if (link.hasAttribute('data-no-active-style')) return;
+
       const linkCat = link.getAttribute('data-nav-category');
       const isMobile = link.hasAttribute('data-is-mobile');
 
@@ -54,7 +56,7 @@ document.addEventListener('DOMContentLoaded', () => {
           link.classList.add('bg-pink-100', 'text-pink-700', 'font-bold');
           link.classList.remove('text-gray-700', 'hover:bg-pink-50');
         } else {
-          link.classList.add('text-pink-600', 'font-bold', 'bg-pink-50', 'px-3', 'py-1.5', 'rounded-full');
+          link.classList.add('text-pink-600', 'font-bold', 'bg-pink-50');
           link.classList.remove('text-gray-600');
         }
       } else {
@@ -63,7 +65,7 @@ document.addEventListener('DOMContentLoaded', () => {
           link.classList.remove('bg-pink-100', 'text-pink-700', 'font-bold');
           link.classList.add('text-gray-700', 'hover:bg-pink-50');
         } else {
-          link.classList.remove('text-pink-600', 'font-bold', 'bg-pink-50', 'px-3', 'py-1.5', 'rounded-full');
+          link.classList.remove('text-pink-600', 'font-bold', 'bg-pink-50');
           link.classList.add('text-gray-600');
         }
       }

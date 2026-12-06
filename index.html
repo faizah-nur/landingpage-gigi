@@ -186,9 +186,9 @@
       <header
         class="fixed top-0 inset-x-0 z-40 bg-white/95 backdrop-blur border-b border-pink-100"
       >
-        <nav class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div class="flex items-center justify-between h-16">
-            <a href="#hero" data-nav-category="beranda" class="flex items-center gap-2">
+        <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
+          <div class="flex items-center justify-between h-16 md:h-20 gap-6">
+            <a href="#hero" data-nav-category="beranda" data-no-active-style class="flex items-center gap-2.5 shrink-0">
               <span
                 class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-pink-500 text-white font-bold"
                 >G</span
@@ -198,30 +198,30 @@
 
             <!-- Menu Desktop -->
             <ul
-              class="hidden md:flex items-center gap-2 text-sm font-medium text-gray-600"
+              class="hidden md:flex items-center gap-2 lg:gap-4 xl:gap-6 text-sm font-medium text-gray-600 whitespace-nowrap"
             >
               <li>
-                <a href="#hero" data-nav-category="beranda" class="px-3 py-1.5 rounded-full hover:text-pink-600 transition"
+                <a href="#hero" data-nav-category="beranda" class="px-3 lg:px-4 py-2 rounded-full hover:text-pink-600 hover:bg-pink-50/60 transition"
                   >Beranda</a
                 >
               </li>
               <li>
-                <a href="#menu-1" data-nav-category="menu-1" class="px-3 py-1.5 rounded-full hover:text-pink-600 transition"
+                <a href="#menu-1" data-nav-category="menu-1" class="px-3 lg:px-4 py-2 rounded-full hover:text-pink-600 hover:bg-pink-50/60 transition"
                   >Pentingnya</a
                 >
               </li>
               <li>
-                <a href="#menu-2" data-nav-category="menu-2" class="px-3 py-1.5 rounded-full hover:text-pink-600 transition"
+                <a href="#menu-2" data-nav-category="menu-2" class="px-3 lg:px-4 py-2 rounded-full hover:text-pink-600 hover:bg-pink-50/60 transition"
                   >Masalah</a
                 >
               </li>
               <li>
-                <a href="#menu-3" data-nav-category="menu-3" class="px-3 py-1.5 rounded-full hover:text-pink-600 transition"
+                <a href="#menu-3" data-nav-category="menu-3" class="px-3 lg:px-4 py-2 rounded-full hover:text-pink-600 hover:bg-pink-50/60 transition"
                   >Gingivitis</a
                 >
               </li>
               <li>
-                <a href="#menu-4" data-nav-category="menu-4" class="px-3 py-1.5 rounded-full hover:text-pink-600 transition"
+                <a href="#menu-4" data-nav-category="menu-4" class="px-3 lg:px-4 py-2 rounded-full hover:text-pink-600 hover:bg-pink-50/60 transition"
                   >Pencegahan</a
                 >
               </li>
@@ -229,23 +229,30 @@
                 <a
                   href="#kontak"
                   data-nav-category="kontak"
-                  class="px-3 py-1.5 rounded-full hover:text-pink-600 transition"
+                  class="px-3 lg:px-4 py-2 rounded-full hover:text-pink-600 hover:bg-pink-50/60 transition"
                 >
                   Kontak
                 </a>
               </li>
-              <li>
-                <a
-                  href="#semua"
-                  data-nav-category="semua"
-                  class="px-2.5 py-1 rounded-full text-xs text-gray-500 hover:text-pink-600 border border-pink-200 transition"
-                  title="Tampilkan seluruh konten sekaligus"
-                >
+              <li class="lg:ml-2 lg:pl-4 lg:border-l lg:border-pink-100">
+                <a href="#semua" data-nav-category="semua" class="px-3 lg:px-3.5 py-1.5 rounded-full text-xs text-gray-500 hover:text-pink-600 border border-pink-200 transition" title="Tampilkan seluruh konten sekaligus">
                   Semua
                 </a>
               </li>
+              <!-- Tombol Kuis Desktop (Sementara Dinonaktifkan) -->
+              <li>
+                <button
+                  type="button"
+                  disabled
+                  aria-disabled="true"
+                  title="Kuis sedang dinonaktifkan sementara"
+                  data-quiz-url="https://docs.google.com/forms/d/e/1FAIpQLSc0-SKCHz1HI46ioBYoKDt2WlX9S7vNdhp5qozyMYpXB2Cocg/viewform?usp=dialog"
+                  class="px-4 py-2 rounded-full bg-gray-200 text-gray-500 font-bold text-sm cursor-not-allowed opacity-75">
+                  📝 Kuis
+                </button>
+              </li>
               <!-- Tombol Logout Desktop -->
-              <li class="ml-2">
+              <li>
                 <button @click="window.fbLogout()" class="px-4 py-2 rounded-full bg-red-100 text-red-600 hover:bg-red-200 transition font-semibold text-sm">
                   Keluar
                 </button>
@@ -329,6 +336,18 @@
             </li>
             <li>
               <a @click="mobileMenu=false" href="#semua" data-nav-category="semua" data-is-mobile class="block px-4 py-2.5 rounded-xl text-xs text-gray-500 hover:bg-pink-50 hover:text-pink-600 transition">Tampilkan Semua</a>
+            </li>
+            <!-- Tombol Kuis Mobile (Sementara Dinonaktifkan) -->
+            <li>
+              <button
+                type="button"
+                disabled
+                aria-disabled="true"
+                title="Kuis sedang dinonaktifkan sementara"
+                data-quiz-url="https://docs.google.com/forms/d/e/1FAIpQLSc0-SKCHz1HI46ioBYoKDt2WlX9S7vNdhp5qozyMYpXB2Cocg/viewform?usp=dialog"
+                class="w-full block px-4 py-3 mt-4 rounded-xl bg-gray-200 text-gray-500 text-center font-bold cursor-not-allowed opacity-75">
+                📝 Mulai Kuis
+              </button>
             </li>
             <!-- Tombol Logout Mobile -->
             <li>
@@ -783,7 +802,7 @@
               <h3 class="text-2xl font-bold text-gray-900">3.4 Faktor Risiko Gingivitis saat Kehamilan</h3>
               <ul class="mt-4 space-y-2 text-gray-600">
                 <li class="flex gap-2"><span class="text-pink-500 font-bold">•</span> Kebiasaan menyikat gigi dan membersihkan sela-sela gigi yang buruk</li>
-                <li class="flex gap-2"><span class="text-pink-500 font-bold">•</span> Sejarah penyakit gusi</li>
+                <!-- <li class="flex gap-2"><span class="text-pink-500 font-bold">•</span> Sejarah penyakit gusi</li> -->
                 <li class="flex gap-2"><span class="text-pink-500 font-bold">•</span> Mengonsumsi makanan manis dan asam</li>
                 <li class="flex gap-2"><span class="text-pink-500 font-bold">•</span> Muntah berulang akibat mual di pagi hari</li>
                 <li class="flex gap-2"><span class="text-pink-500 font-bold">•</span> Merokok atau menggunakan produk tembakau</li>
@@ -979,6 +998,24 @@
               </div>
           </div>
 
+          <!-- CTA Kuis setelah selesai membaca materi (Sementara Dinonaktifkan) -->
+          <div class="mt-12 p-6 sm:p-8 bg-white rounded-2xl shadow-md border-2 border-gray-200 text-center">
+            <h3 class="text-xl sm:text-2xl font-bold text-gray-900">Sudah Selesai Membaca? 🎉</h3>
+            <p class="mt-2 text-sm text-gray-600 max-w-lg mx-auto">
+              Uji pemahamanmu tentang kesehatan gigi & mulut selama kehamilan dengan mengisi kuis singkat berikut.
+            </p>
+            <button
+              type="button"
+              disabled
+              aria-disabled="true"
+              title="Kuis sedang dinonaktifkan sementara"
+              data-quiz-url="https://docs.google.com/forms/d/e/1FAIpQLSc0-SKCHz1HI46ioBYoKDt2WlX9S7vNdhp5qozyMYpXB2Cocg/viewform?usp=dialog"
+              class="mt-4 inline-flex items-center gap-2 px-8 py-3 rounded-full bg-gray-200 text-gray-500 font-bold cursor-not-allowed opacity-75">
+              📝 Mulai Kuis Sekarang
+            </button>
+            <p class="mt-2 text-xs text-gray-400">Kuis sedang dinonaktifkan sementara.</p>
+          </div>
+
           <!-- Tombol Navigasi Kategori (Prev / Next) -->
           <div class="mt-12 pt-8 border-t border-pink-200 flex flex-col sm:flex-row items-center justify-between gap-4">
             <a href="#menu-3" class="text-sm font-semibold text-pink-600 hover:underline flex items-center gap-1">
@@ -1000,10 +1037,18 @@
             Konsultasikan kesehatan gigi dan mulut Anda ke tenaga kesehatan terdekat, atau kunjungi Posyandu untuk mendapatkan edukasi lebih lanjut.
           </p>
           <div class="mt-6 flex flex-col sm:flex-row gap-3 justify-center">
+            <button
+              type="button"
+              disabled
+              aria-disabled="true"
+              title="Kuis sedang dinonaktifkan sementara"
+              data-quiz-url="https://docs.google.com/forms/d/e/1FAIpQLSc0-SKCHz1HI46ioBYoKDt2WlX9S7vNdhp5qozyMYpXB2Cocg/viewform?usp=dialog"
+              class="px-6 py-3 rounded-full bg-gray-200 text-gray-500 font-semibold flex items-center justify-center gap-2 cursor-not-allowed opacity-75">
+              📝 Mulai Kuis
+            </button>
             <a href="mailto:halo@senyumsehat.id" class="px-6 py-3 rounded-full bg-white text-pink-600 font-semibold hover:bg-pink-50 transition shadow-lg">
               ✉️ halo@gumora.id
-            </a>
-            <a href="https://wa.me/6285704301327" target="_blank" class="px-6 py-3 rounded-full bg-green-500 text-white font-semibold hover:bg-green-600 transition shadow-lg flex items-center justify-center gap-2">
+            </a>            <a href="https://wa.me/6285704301327" target="_blank" class="px-6 py-3 rounded-full bg-green-500 text-white font-semibold hover:bg-green-600 transition shadow-lg flex items-center justify-center gap-2">
               💬 WhatsApp Kami
             </a>
           </div>
@@ -1023,9 +1068,9 @@
             © <span id="current-year"></span> <strong class="text-white">Gumora</strong> — Edukasi Kesehatan Gigi & Mulut selama Kehamilan.
           </p>
           <div class="flex items-center gap-4 text-gray-400 text-xs">
-            <a href="#hero" data-nav-category="beranda" class="hover:text-pink-400 transition">Beranda</a>
+            <a href="#hero" data-nav-category="beranda" data-no-active-style class="hover:text-pink-400 transition">Beranda</a>
             <span>•</span>
-            <a href="#kontak" data-nav-category="kontak" class="hover:text-pink-400 transition">Kontak</a>
+            <a href="#kontak" data-nav-category="kontak" data-no-active-style class="hover:text-pink-400 transition">Kontak</a>
           </div>
         </div>
       </footer>
